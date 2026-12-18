@@ -14,7 +14,10 @@ eksNodePool:
   expireAfter: 720h
   # Pin a specific AMI. When null (default), the bottlerocket FIPS name
   # selector is used and amiFamily defaults to Bottlerocket.
-  # Example: ami: {family: Bottlerocket, id: ami-0abc123}
+  # Populated from config worker_node_ami at render time (not from Terraform).
+  # Prefer the full Red Hat EC2 name (pinned build); wildcards in name are
+  # supported by Karpenter but imply rolling AMIs like the Bottlerocket default.
+  # Example: ami: {family: AL2023, name: "RHEL-EKS-1.36-el10.2_HVM-20261125-x86_64-1795614849", owners: ["403771435366"]}
   ami: null
   # Root volume size, applied to the EC2NodeClass when `ami` is set. The default
   # Bottlerocket path uses Karpenter's own device defaults.

@@ -23,8 +23,9 @@ hcpSlots:
   capacityType: on-demand
   arch: amd64
 
-  # Pin a specific AMI ({family, id}); null uses the Bottlerocket FIPS name
-  # selector, like the platform NodePool (shared/eks-nodepool).
+  # Pin a specific AMI ({family, name, owners}); null uses the Bottlerocket FIPS
+  # name selector, like the platform NodePool (shared/eks-nodepool). Filled from
+  # config worker_node_ami at render time (not from Terraform).
   ami: null
   rootVolumeSize: 50Gi
 

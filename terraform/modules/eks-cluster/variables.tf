@@ -63,9 +63,21 @@ variable "ami_kms_key_arn" {
 }
 
 variable "worker_node_ami_id" {
-  description = "Custom AMI ID for the Karpenter bootstrap managed node group. Empty (default) uses the EKS-optimized AL2023 AMI (ami_type AL2023_x86_64_STANDARD) with EKS-managed bootstrap. When set, the node group uses ami_type CUSTOM and the launch template supplies nodeadm bootstrap user_data, so the AMI must be nodeadm-compatible (e.g. RHEL/AL2023 for EKS)."
+  description = "Optional explicit AMI ID for the Karpenter bootstrap managed node group. When empty, worker_node_ami_name is resolved with data.aws_ami in the apply region. When neither is set, uses the EKS-optimized AL2023 AMI (ami_type AL2023_x86_64_STANDARD) with EKS-managed bootstrap."
   type        = string
   default     = ""
+}
+
+variable "worker_node_ami_name" {
+  description = "EC2 AMI name for data.aws_ami lookup in the apply region when worker_node_ami_id is empty. Seaplane config pins the full Red Hat build name (no wildcard); * is allowed but pairs with most_recent and can change the resolved ID across applies. Ignored when worker_node_ami_id is set."
+  type        = string
+  default     = ""
+}
+
+variable "worker_node_ami_owners" {
+  description = "AWS account IDs that own the worker AMI for data.aws_ami lookup (e.g. Red Hat publisher 403771435366)."
+  type        = list(string)
+  default     = []
 }
 
 variable "worker_node_root_volume_size" {

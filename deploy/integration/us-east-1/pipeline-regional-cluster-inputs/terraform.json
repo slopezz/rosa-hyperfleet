@@ -63,7 +63,9 @@
   "zoa_lambda_access_concurrency": 10,
   "zoa_access_trusted_assumer_role_names": ["OrganizationAccountAccessRole", "rosa-seaplane-ci"],
   "zoa_access_trusted_assumer_role_name_suffixes": ["rosa-seaplane-zoa-operator-int"],
-  "worker_node_ami_id": "ami-021c3e6039b24a779",
+  "worker_node_ami_id": "",
+  "worker_node_ami_name": "RHEL-EKS-1.36-el10.2_HVM-20261125-x86_64-1795614849",
+  "worker_node_ami_owners": ["403771435366"],
   "worker_node_root_volume_size": 50,
   "management_clusters_info": [{"account_id": "ssm:///infra/us-east-1/mc01/account_id", "id": "mc01"}]
 }

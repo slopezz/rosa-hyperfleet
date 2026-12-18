@@ -685,9 +685,21 @@ variable "zoa_central_deployments_replica_region" {
 }
 
 variable "worker_node_ami_id" {
-  description = "Custom AMI ID for the Karpenter bootstrap managed node group. Empty (default) uses the EKS-optimized AL2023 AMI. When set, the node group switches to a CUSTOM AMI and the launch template supplies nodeadm bootstrap user_data (assumes a nodeadm-compatible image, e.g. RHEL/AL2023)."
+  description = "Optional explicit AMI ID for the Karpenter bootstrap managed node group. When empty, worker_node_ami_name is resolved regionally via data.aws_ami."
   type        = string
   default     = ""
+}
+
+variable "worker_node_ami_name" {
+  description = "EC2 AMI name for regional bootstrap lookup when worker_node_ami_id is empty. Prefer full pinned name from config worker_node_ami.name."
+  type        = string
+  default     = ""
+}
+
+variable "worker_node_ami_owners" {
+  description = "AMI owner account IDs for worker AMI lookup (e.g. Red Hat 403771435366)."
+  type        = list(string)
+  default     = []
 }
 
 variable "worker_node_root_volume_size" {

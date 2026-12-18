@@ -11,7 +11,9 @@ eksNodePool:
   - m7i-flex
   ami:
     family: AL2023
-    id: ami-021c3e6039b24a779
+    name: RHEL-EKS-1.36-el10.2_HVM-20261125-x86_64-1795614849
+    owners:
+    - '403771435366'
   rootVolumeSize: 50Gi
 seaplane-api:
   authz:
